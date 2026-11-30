@@ -15,6 +15,33 @@ type SendEmailArgs = {
   react: React.ReactElement;
 };
 
+// Deliverability: every message also goes as plain text and says how to stop receiving e-mails
+// (List-Unsubscribe), as mail providers expect from senders of many similar messages.
+export const UNSUBSCRIBE_HEADERS = { 'List-Unsubscribe': '<mailto:founders@meetblop.com?subject=unsubscribe>' };
+
+// Plain-text version of an HTML e-mail: links kept as "text (url)", tags removed.
+export function htmlToText(html: string): string {
+  return html
+    .replace(/<(style|script|head)[\s\S]*?<\/\1>/gi, '')
+    .replace(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_, href: string, label: string) => {
+      const text = label.replace(/<[^>]+>/g, '').trim();
+      return href.startsWith('mailto:') || !text ? text : `${text} (${href})`;
+    })
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|h[1-6])>/gi, '\n\n')
+    .replace(/<\/(div|tr|li|table)>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n\s*\n\s*/g, '\n\n')
+    .trim();
+}
+
 export function emailConfigured(): boolean {
   return Boolean(
     process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS && process.env.EMAIL_FROM && siteUrl(),
@@ -63,7 +90,8 @@ export async function sendEmail({ participantId, kind, matchId = null, to, subje
   }
 
   try {
-    await transport().sendMail({ from: process.env.EMAIL_FROM, to, subject, html: await render(react) });
+    const html = await render(react);
+    await transport().sendMail({ from: process.env.EMAIL_FROM, to, subject, html, text: htmlToText(html), headers: UNSUBSCRIBE_HEADERS });
     return true;
   } catch (error) {
     console.error(`[email] ${kind} send failed`, error);
@@ -89,7 +117,7 @@ export async function sendOther(to: string[], subject: string, text: string, rea
 export async function sendHtml(to: string, subject: string, html: string, text: string, replyTo?: string): Promise<boolean> {
   if (!emailConfigured()) return false;
   try {
-    await transport().sendMail({ from: process.env.EMAIL_FROM, to, subject, html, text, replyTo });
+    await transport().sendMail({ from: process.env.EMAIL_FROM, to, subject, html, text, replyTo, headers: UNSUBSCRIBE_HEADERS });
     return true;
   } catch (err) {
     console.error('[email] campaign send failed', err);

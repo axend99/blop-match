@@ -190,8 +190,9 @@ export async function campaign(formData: FormData): Promise<void> {
   const id = String(formData.get('campaign') ?? '');
   if (!campaignById(id)) return;
   if (formData.get('mode') === 'preview') {
-    const n = await sendCampaignPreview(id);
-    await notice(`E-mail de teste enviado para ${n} ${n === 1 ? 'endereço' : 'endereços'} de admin.`);
+    const testTo = parseEmailList(String(formData.get('testTo') ?? '')).valid[0];
+    const n = await sendCampaignPreview(id, testTo);
+    await notice(testTo ? `E-mail de teste enviado para ${testTo}.` : `E-mail de teste enviado para ${n} ${n === 1 ? 'endereço' : 'endereços'} de admin.`);
   } else if (formData.get('confirm')) {
     const { valid, invalid } = parseEmailList(String(formData.get('emails') ?? ''));
     if (valid.length === 0) {
