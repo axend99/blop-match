@@ -29,9 +29,11 @@ export async function campaignCounts(): Promise<Record<string, number>> {
   return counts;
 }
 
-export async function sendCampaignPreview(id: string): Promise<number> {
+// Test send: to the admins, or to one given address (e.g. a mail-tester.com address, to score
+// how likely the e-mail is to land in spam).
+export async function sendCampaignPreview(id: string, testTo?: string): Promise<number> {
   const c = campaignById(id);
-  const to = adminEmails();
+  const to = testTo ? [testTo] : adminEmails();
   if (!c) return 0;
   let sent = 0;
   for (const email of to) if (await sendHtml(email, `[teste] ${c.subject}`, c.html, c.text, c.replyTo)) sent++;

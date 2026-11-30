@@ -1299,9 +1299,16 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                   Enviar
                 </button>
                 <button name="mode" value="preview" formNoValidate className="rounded-full border border-midnight/20 bg-white px-4 py-2 text-sm font-medium">
-                  Enviar teste aos admins
+                  Enviar teste
                 </button>
               </div>
+              <label className="block space-y-1 text-sm">
+                <span className="text-midnight/70">
+                  Teste para (opcional; vazio = admins). Para medir o risco de spam, abre mail-tester.com, copia o endereço que mostra,
+                  cola-o aqui, carrega em &quot;Enviar teste&quot; e volta ao mail-tester para ver a nota.
+                </span>
+                <input name="testTo" type="email" placeholder="test-xxxx@srv1.mail-tester.com" className="w-full rounded-2xl border border-midnight/20 bg-white p-2 text-sm" />
+              </label>
             </form>
           </Section>
         );
