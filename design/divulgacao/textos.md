@@ -8,13 +8,13 @@ QR code: `qr-match-meetblop.png` (leva a https://match.meetblop.com). Cards para
 **PT**
 > Novo na cidade ou com vontade de conhecer gente nova? 👋
 > No BLOP Match dizes do que gostas e apresentamos-te pessoas com os mesmos interesses — de concertos a trilhos, de séries a padel.
-> E há um jogo: cada um tem uma palavra secreta para meter na conversa. Os 3 primeiros do ranking ganham entrada na festa BLOP 🎉
+> E para quebrar o gelo há um jogo: cada um tem uma palavra secreta para meter na conversa 🤫
 > Grátis, 5 minutos: match.meetblop.com
 
 **EN**
 > New in town or just want to meet new people? 👋
 > On BLOP Match you tell us what you love and we introduce you to people who love it too — from gigs to hikes, series to padel.
-> Plus a game: everyone gets a secret word to slip into the conversation. The top 3 on the leaderboard get into the BLOP party 🎉
+> And to break the ice there's a game: everyone gets a secret word to slip into the conversation 🤫
 > Free, 5 minutes: match.meetblop.com
 
 ## Médio (post de Instagram / LinkedIn)
@@ -22,9 +22,9 @@ QR code: `qr-match-meetblop.png` (leva a https://match.meetblop.com). Cards para
 **PT**
 > Novo na cidade ou com vontade de conhecer gente nova? 👋
 >
-> O BLOP Match junta pessoas pelo que realmente gostam. Escolhes os teus interesses e aquilo de que te apetece falar, e nós apresentamos-te pessoas compatíveis contigo — com o primeiro nome, o que têm em comum e uma sugestão para quebrar o gelo.
+> O BLOP Match junta pessoas pelo que realmente gostam. Escolhes os teus interesses e aquilo de que te apetece falar, e nós apresentamos-te pessoas compatíveis contigo — com o primeiro nome, o que têm em comum e uma sugestão para começar a conversa.
 >
-> Para a conversa arrancar, há o jogo da password: escolhes uma palavra secreta, tentas dizê-la sem que o outro perceba e tentas descobrir a dele. Pontos, conquistas e um ranking — os 3 primeiros têm entrada grátis na festa BLOP.
+> Para a conversa arrancar, há o jogo da password: escolhes uma palavra secreta, tentas dizê-la sem que o outro perceba e tentas descobrir a dele. Ganhas pontos, conquistas e sobes no ranking — e ainda mais se convidares amigos.
 >
 > É grátis e demora 5 minutos 👉 match.meetblop.com
 >
@@ -33,9 +33,9 @@ QR code: `qr-match-meetblop.png` (leva a https://match.meetblop.com). Cards para
 **EN**
 > New in town or just want to meet new people? 👋
 >
-> BLOP Match connects people through what they actually love. Pick your interests and what you'd like to talk about, and we'll introduce you to compatible people — with their first name, what you have in common and an icebreaker.
+> BLOP Match connects people through what they actually love. Pick your interests and what you'd like to talk about, and we'll introduce you to compatible people — with their first name, what you have in common and an easy way to start the conversation.
 >
-> To get the conversation going, there's the password game: pick a secret word, try to say it without them noticing, and try to find out theirs. Points, badges and a leaderboard — the top 3 get free entry to the BLOP party.
+> To get the conversation going, there's the password game: pick a secret word, try to say it without them noticing, and try to find out theirs. Earn points and badges and climb the leaderboard — even more when you invite friends.
 >
 > Free, 5 minutes 👉 match.meetblop.com
 >
