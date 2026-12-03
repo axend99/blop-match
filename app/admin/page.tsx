@@ -1320,12 +1320,27 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           .filter((e) => e.whatsapp_group === 'yes' || e.whatsapp_group === 'maybe')
           .map((e) => ({ e, p: personById.get(e.participant_id) }))
           .filter((x) => x.p && !x.p.deleted_at);
+        // Answered the experience review before the question existed: still in the study, with an e-mail.
+        const notAsked = experiences
+          .filter((e) => e.whatsapp_group == null)
+          .map((e) => personById.get(e.participant_id))
+          .filter((p) => p && p.active && !p.deleted_at && !p.is_ghost && p.email)
+          .map((p) => p!.email!);
         return (
           <Section
             n="8f"
             title="Grupo de WhatsApp dos participantes"
             description="Quem respondeu Sim ou Talvez na avaliação da experiência. Por agora a equipa adiciona estas pessoas ao grupo à mão."
           >
+            {notAsked.length > 0 && (
+              <div className="space-y-1 rounded-2xl bg-paper p-3 text-sm">
+                <p>
+                  <b className="tabular-nums">{notAsked.length}</b> {notAsked.length === 1 ? 'pessoa respondeu' : 'pessoas responderam'} à
+                  avaliação da experiência antes desta pergunta existir. E-mails para colar na secção 8e quando quiseres convidá-las:
+                </p>
+                <textarea readOnly rows={3} value={notAsked.join('\n')} className="w-full rounded-xl border border-midnight/15 bg-white p-2 text-xs" />
+              </div>
+            )}
             {wanted.length === 0 ? (
               <p className="text-sm text-midnight/60">Ainda ninguém pediu para entrar.</p>
             ) : (
