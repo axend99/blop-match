@@ -1,52 +1,57 @@
 # E-mail para a comunidade académica
 
-Baseado no e-mail que já enviámos (MIETE), com o link novo e o jogo da password. Enviar com os destinatários em CCO.
+Enviar com os destinatários em CCO.
 
 ## PT
 
-**Assunto:** Ajudem-nos a testar o BLOP Match 👋
+**Assunto:** Novo na cidade? Ajuda-nos a testar o BLOP Match 👋
 
 > Olá a todos,
 >
-> Somos estudantes do Mestrado em Inovação e Empreendedorismo Tecnológico (MIETE) e estamos a desenvolver o BLOP, o nosso projeto de mestrado. O objetivo é ajudar as pessoas a conhecer quem gosta das mesmas coisas que elas e a levar essas ligações para o mundo real.
+> Somos estudantes do MIETE e o BLOP é o nosso projeto de mestrado: uma forma de conhecer pessoas que gostam das mesmas coisas que tu e de passar da conversa para um café, um concerto ou um trilho.
 >
-> Para validar a ideia, estamos a fazer um estudo com o primeiro protótipo, o BLOP Match, e a vossa participação é essencial para os resultados do projeto.
+> Estamos a testar o primeiro protótipo, o BLOP Match, e precisamos da vossa ajuda.
 >
-> Como funciona:
-> 1. Crias o teu perfil em 2 minutos (do que gostas: música, desporto, comida, séries, hobbies...).
-> 2. O Blop apresenta-te pessoas com interesses parecidos com os teus.
-> 3. Conversam e, uns dias depois, respondes a um pequeno questionário sobre como correu.
+> É simples:
+> 1. Dizes do que gostas: música, desporto, comida, séries, hobbies (2 minutos).
+> 2. O Blop apresenta-te pessoas com interesses parecidos.
+> 3. Conversam e, uns dias depois, contas-nos como correu.
 >
-> Para quebrar o gelo há um jogo: cada um escolhe uma palavra secreta para dizer na conversa e tenta descobrir a do outro. Quem ficar no top 3 do ranking ganha entrada grátis numa festa BLOP 🎉
+> E para a conversa não ficar no "olá, tudo bem?", há um jogo: cada um tem uma palavra secreta para meter na conversa sem o outro perceber, e tenta descobrir a dele. Ganhas pontos, e o top 3 do ranking tem entrada grátis numa festa BLOP 🎉
 >
-> É gratuito, é para maiores de 18 anos e os dados são usados apenas para fins académicos. Os detalhes estão na página "Sobre o estudo" no site.
+> É grátis, para maiores de 18, e os dados servem só para o estudo.
 >
 > 👉 https://match.meetblop.com
 >
-> Cada inscrição ajuda-nos mesmo no projeto. Se puderem, partilhem com colegas e amigos: quanto mais pessoas participarem, melhores são os matches.
+> Se conheces alguém novo na cidade (ou com vontade de conhecer gente nova), reencaminha: quanto mais pessoas, melhores os matches.
 >
-> Obrigado pela ajuda!
->
-> Projeto BLOP · MIETE
+> Obrigado!
+> Equipa BLOP · MIETE
 > meetblop.com · Instagram @meetblop
 
 ## EN
 
-**Subject:** Help us test BLOP Match 👋
+**Subject:** New in town? Help us test BLOP Match 👋
 
 > Hi everyone,
 >
-> We're students of the Master's in Technology Innovation and Entrepreneurship (MIETE), and BLOP is our master's project. It helps people meet others who like the same things and take those connections into the real world.
+> We're MIETE students and BLOP is our master's project: a way to meet people who like the same things you do, and to go from chatting to a coffee, a gig or a hike.
 >
-> We're running a study with our first prototype, BLOP Match, and your participation really matters for the project's results. Create your profile in 2 minutes, Blop introduces you to people with similar interests, you chat, and a few days later you answer a short questionnaire about how it went.
+> We're testing our first prototype, BLOP Match, and we'd love your help.
 >
-> To break the ice there's a game: everyone picks a secret word to slip into the conversation and tries to find out the other person's. The top 3 on the leaderboard get free entry to a BLOP party 🎉
+> It's simple:
+> 1. Tell us what you're into: music, sports, food, series, hobbies (2 minutes).
+> 2. Blop introduces you to people with similar interests.
+> 3. You chat, and a few days later you tell us how it went.
 >
-> It's free, 18+ only, and the data is used for academic purposes only.
+> And so the chat doesn't stop at "hi, how are you?", there's a game: everyone gets a secret word to slip into the conversation without the other noticing, and tries to find out theirs. You earn points, and the top 3 on the leaderboard get free entry to a BLOP party 🎉
+>
+> It's free, 18+, and the data is only used for the study.
 >
 > 👉 https://match.meetblop.com
 >
-> Thank you, and please share it with friends: the more people join, the better the matches!
+> If you know someone new in town (or just keen to meet new people), please forward this: the more people join, the better the matches.
 >
-> BLOP project · MIETE
+> Thank you!
+> The BLOP team · MIETE
 > meetblop.com · Instagram @meetblop
