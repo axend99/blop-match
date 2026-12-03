@@ -13,6 +13,7 @@ export type ReviewRow = {
   type: Group;
   shared_count: number;
   points?: number; // compatibility points (shared interests + 1 if ages are close); falls back to shared_count
+  match_score?: number; // current match score (lib/matching matchScore)
   shared_by_category: Partial<Record<string, number>>;
   shared_items: string[];
   // Profile of the person who answered.

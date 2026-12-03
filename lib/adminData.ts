@@ -1,6 +1,6 @@
 import 'server-only';
 import { isE2eEmail } from '@/lib/e2eUsers';
-import { analysisGroup, compatPoints } from '@/lib/matching';
+import { analysisGroup, compatPoints, itemShares, matchScore } from '@/lib/matching';
 import { matchingConfig, V1_ENDS_AT } from '@/lib/site';
 import { guessCounts } from '@/lib/password';
 import { getAdminVersion } from '@/lib/adminVersion';
@@ -73,7 +73,8 @@ export type AdminMatch = {
   type: 'compatible' | 'control'; // group for the analysis (analysisGroup), not the stored one
   assigned_type: 'compatible' | 'control'; // type stored when the match was created
   points: number; // compatibility points: shared interests + 1 if ages are close
-  score: number;
+  score: number; // stored when the match was created
+  match_score: number; // current match score (matchScore with today's profiles and shares)
   shared_items: string[];
   shared_count: number;
   shared_by_category: Record<string, number>;
@@ -125,7 +126,7 @@ export async function loadAdminData(mode: DataMode, versionArg?: StudyVersion) {
       'participants',
       'id, name, email, whatsapp, instagram, city, lang, age, age_range, time_in_city, origin, gender, gender_estimate, interests, other_text, talk_about, talk_about_code, active, pending_review, deleted_at, is_seed, created_at, cohort, match_lang, invited_by, invite_code, is_ghost, password, password_kind, nickname, leaderboard_show_name',
     ),
-    all<Omit<AdminMatch, 'assigned_type' | 'points'>>('matches', 'id, a_id, b_id, type, score, shared_items, shared_count, shared_by_category, created_at'),
+    all<Omit<AdminMatch, 'assigned_type' | 'points' | 'match_score'>>('matches', 'id, a_id, b_id, type, score, shared_items, shared_count, shared_by_category, created_at'),
     all<AdminReview>(
       'reviews',
       'id, match_id, reviewer_id, contacted, interest_1_7, who_first, comfort_1_7, why_not, talked, flow_1_7, common_ground_1_7, satisfaction_1_7, meet_again_1_7, met, ig_follow, likes_concept, best_for, party_interest, personality, comment, password_said, low_interest_reasons, next_step, created_at',
@@ -157,9 +158,14 @@ export async function loadAdminData(mode: DataMode, versionArg?: StudyVersion) {
   // Analysis group from the current rule (points include the age bonus), stored type kept apart.
   const ageOf = new Map(allParticipants.map((p) => [p.id, p.age]));
   const config = matchingConfig();
+  // Current match score for every match (v1 ones too), as the matching computes it today.
+  const shares = itemShares(allParticipants.filter((p) => !p.deleted_at));
+  const scored = new Map(allParticipants.map((p) => [p.id, { interests: p.interests ?? [], talkAboutCode: p.talk_about_code }]));
+  const noProfile = { interests: [], talkAboutCode: null };
   const allMatches = storedMatches.map((m): AdminMatch => {
     const points = compatPoints(m.shared_count, ageOf.get(m.a_id), ageOf.get(m.b_id));
-    return { ...m, assigned_type: m.type, points, type: analysisGroup(m, [ageOf.get(m.a_id), ageOf.get(m.b_id)], config, V1_ENDS_AT) };
+    const match_score = Math.round(matchScore(scored.get(m.a_id) ?? noProfile, scored.get(m.b_id) ?? noProfile, shares) * 10) / 10;
+    return { ...m, assigned_type: m.type, points, match_score, type: analysisGroup(m, [ageOf.get(m.a_id), ageOf.get(m.b_id)], config, V1_ENDS_AT) };
   });
   const seedCount = allParticipants.filter((p) => p.is_seed).length;
   const e2eCount = allParticipants.filter((p) => isE2eEmail(p.email)).length;
@@ -190,6 +196,7 @@ export async function loadAdminData(mode: DataMode, versionArg?: StudyVersion) {
         assigned_type: m.assigned_type,
         shared_count: m.shared_count,
         points: m.points,
+        match_score: m.match_score,
         shared_by_category: m.shared_by_category,
         shared_items: m.shared_items,
         age_range: p.age_range,
