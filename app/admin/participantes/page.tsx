@@ -5,6 +5,7 @@ import { openReview, setGhost } from '@/app/admin/actions';
 import AdminNav from '@/components/admin/AdminNav';
 import BanForm from '@/components/admin/BanForm';
 import { isAdmin, isAdminEmail } from '@/lib/admin';
+import { ghostLinkToken, tokenUsable } from '@/lib/adminSession';
 import { loadAdminData, type AdminParticipant, type AdminReview } from '@/lib/adminData';
 import { interestLabel } from '@/lib/i18n';
 import pt from '@/lib/i18n/pt';
@@ -128,6 +129,14 @@ export default async function ParticipantsPage({ searchParams }: { searchParams:
                         {p.is_ghost ? 'Desligar fantasma' : 'Tornar fantasma'}
                       </button>
                     </form>
+                  )}
+                  {p.is_ghost && !p.deleted_at && tokenUsable(process.env.ADMIN_ACCESS_TOKEN) && (
+                    <p className="break-all">
+                      <span className="text-midnight/60">Link fixo para entrar nesta conta (partilha só com a equipa): </span>
+                      <a className="font-medium text-violet underline" href={`/fantasma/${ghostLinkToken(p.id, process.env.ADMIN_ACCESS_TOKEN!)}`}>
+                        {`https://match.meetblop.com/fantasma/${ghostLinkToken(p.id, process.env.ADMIN_ACCESS_TOKEN!)}`}
+                      </a>
+                    </p>
                   )}
                   {!p.is_seed && !p.deleted_at && p.email && !isAdminEmail(p.email) && <BanForm participantId={p.id} name={p.name} />}
 
