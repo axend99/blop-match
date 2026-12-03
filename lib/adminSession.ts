@@ -27,6 +27,20 @@ export function signSession(token: string, now: number): string {
   return `${expiresAt}.${signature(expiresAt, token)}`;
 }
 
+// Fixed sign-in link for a ghost account (/fantasma/<id>.<sig>), shown in the admin. Keyed by the
+// admin access token, so rotating that token changes every ghost link too.
+export function ghostLinkToken(participantId: string, token: string): string {
+  return `${participantId}.${createHmac('sha256', sha256(`ghost-link:${token}`)).update(participantId).digest('hex')}`;
+}
+
+// The participant id when the link token is valid, else null.
+export function ghostLinkId(input: string, token: string | undefined): string | null {
+  if (!tokenUsable(token)) return null;
+  const match = /^([0-9a-f-]{36})\.([0-9a-f]{64})$/.exec(input);
+  if (!match) return null;
+  return timingSafeEqual(Buffer.from(input), Buffer.from(ghostLinkToken(match[1], token))) ? match[1] : null;
+}
+
 export function verifySession(cookie: string | undefined, token: string | undefined, now: number): boolean {
   if (!cookie || !tokenUsable(token)) return false;
   const match = /^(\d{1,15})\.([0-9a-f]{64})$/.exec(cookie);

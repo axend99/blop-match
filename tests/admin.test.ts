@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { signSession, tokenMatches, tokenUsable, verifySession } from '@/lib/adminSession';
+import { ghostLinkId, ghostLinkToken, signSession, tokenMatches, tokenUsable, verifySession } from '@/lib/adminSession';
 import { toCsv } from '@/lib/csv';
 
 const TOKEN = 'x'.repeat(40);
@@ -54,5 +54,17 @@ describe('toCsv', () => {
 
   it('writes empty cells for null and JSON for objects', () => {
     expect(toCsv(['a', 'o'], [{ a: null, o: { music: 1 } }]).split('\r\n')[1]).toBe(',"{""music"":1}"');
+  });
+});
+
+describe('ghost account link', () => {
+  const ID = '0b6f1c2e-1234-4abc-8def-0123456789ab';
+  it('accepts its own link and nothing else', () => {
+    const link = ghostLinkToken(ID, TOKEN);
+    expect(ghostLinkId(link, TOKEN)).toBe(ID);
+    expect(ghostLinkId(link, 'y'.repeat(40))).toBeNull(); // admin token rotated
+    expect(ghostLinkId(link, undefined)).toBeNull();
+    expect(ghostLinkId(link.replace(ID, ID.replace('0b6f', '1b6f')), TOKEN)).toBeNull(); // other account
+    expect(ghostLinkId('nope', TOKEN)).toBeNull();
   });
 });
