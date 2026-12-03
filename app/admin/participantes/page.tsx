@@ -11,6 +11,7 @@ import { interestLabel } from '@/lib/i18n';
 import pt from '@/lib/i18n/pt';
 import { nicknameLabel } from '@/lib/game';
 import { reviewDueAt } from '@/lib/site';
+import { createServiceClient } from '@/lib/supabase/service';
 import { dataMode, participantMatches, type DataMode } from '@/lib/stats';
 
 // Who the participants are and each one's matches (admin, in Portuguese).
@@ -49,6 +50,11 @@ export default async function ParticipantsPage({ searchParams }: { searchParams:
   const notice = (await cookies()).get('admin_notice')?.value;
   const { version, participants, matches, reviews, clicks, guesses, personById, seedCount, e2eCount, pendingCount, openReports } = await loadAdminData(mode);
 
+  // Ghost accounts are hidden from the list outside "Tudo": their fixed sign-in links go on top.
+  const accessToken = process.env.ADMIN_ACCESS_TOKEN;
+  const { data: ghosts } = tokenUsable(accessToken)
+    ? await createServiceClient().from('participants').select('id, name').eq('is_ghost', true).is('deleted_at', null)
+    : { data: [] };
   const query = q.trim().toLowerCase();
   const shown = participants
     .filter((p) => !query || p.name.toLowerCase().includes(query) || (p.email ?? '').toLowerCase().includes(query))
@@ -63,6 +69,23 @@ export default async function ParticipantsPage({ searchParams }: { searchParams:
       <AdminNav version={version} tab="participantes" mode={mode} href={(dados) => href({ dados })} seedCount={seedCount} e2eCount={e2eCount} toReview={pendingCount + openReports} />
 
       {notice && <p className="rounded-2xl bg-lime/60 p-3 text-sm font-medium">{notice}</p>}
+
+      {(ghosts ?? []).length > 0 && (
+        <div className="space-y-1 rounded-2xl bg-white p-4 text-sm">
+          <p className="font-semibold">👻 Contas fantasma: link fixo para entrar (partilha só com a equipa)</p>
+          {(ghosts ?? []).map((g) => {
+            const path = `/fantasma/${ghostLinkToken(g.id, accessToken!)}`;
+            return (
+              <p key={g.id} className="break-all">
+                <span className="text-midnight/60">{g.name}: </span>
+                <a className="font-medium text-violet underline" href={path}>
+                  https://match.meetblop.com{path}
+                </a>
+              </p>
+            );
+          })}
+        </div>
+      )}
 
       <form action="/admin/participantes" className="flex gap-2">
         <input type="hidden" name="dados" value={mode} />
@@ -129,14 +152,6 @@ export default async function ParticipantsPage({ searchParams }: { searchParams:
                         {p.is_ghost ? 'Desligar fantasma' : 'Tornar fantasma'}
                       </button>
                     </form>
-                  )}
-                  {p.is_ghost && !p.deleted_at && tokenUsable(process.env.ADMIN_ACCESS_TOKEN) && (
-                    <p className="break-all">
-                      <span className="text-midnight/60">Link fixo para entrar nesta conta (partilha só com a equipa): </span>
-                      <a className="font-medium text-violet underline" href={`/fantasma/${ghostLinkToken(p.id, process.env.ADMIN_ACCESS_TOKEN!)}`}>
-                        {`https://match.meetblop.com/fantasma/${ghostLinkToken(p.id, process.env.ADMIN_ACCESS_TOKEN!)}`}
-                      </a>
-                    </p>
                   )}
                   {!p.is_seed && !p.deleted_at && p.email && !isAdminEmail(p.email) && <BanForm participantId={p.id} name={p.name} />}
 
