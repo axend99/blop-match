@@ -267,6 +267,9 @@ const en = {
     bestForOptions: { friendship: 'Friendship', dating: 'Dating', both: 'Both' },
     party: 'If we organised a party just for BLOP users, to try this in person, would you be interested? (If yes or maybe, we may email you about it.)',
     partyOptions: { yes: 'Yes', maybe: 'Maybe', no: 'No' },
+    whatsappGroup: 'Would you like to join a WhatsApp group just for BLOP Match participants, to chat and plan meetups?',
+    whatsappGroupOptions: { yes: 'Yes', maybe: 'Maybe', no: 'No' },
+    whatsappGroupHint: 'In a WhatsApp group, members can see each other\'s phone numbers.',
     personality: 'Would you say your personality is more introverted or extroverted?',
     personalityOptions: { introvert: 'Introverted', extrovert: 'Extroverted', both: 'A bit of both' },
     comment: 'Anything else? (optional)',
@@ -431,7 +434,7 @@ const en = {
       },
       {
         heading: 'Who sees it',
-        body: 'Your matches see your first name, age, city, interests, what you want to talk about, WhatsApp and Instagram (if you added it). They never see your email. In the password game, the other participants see your points on the leaderboard, with a random nickname, or with your first name if you choose to; your match sees two clues about your password (number of letters and word type) and the password itself once they guess it or use their 3 tries; your guesses are shown to the match concerned after they rate the conversation. The research team sees everything, for analysis only.',
+        body: 'Your matches see your first name, age, city, interests, what you want to talk about, WhatsApp and Instagram (if you added it). They never see your email. If you ask to join the participants' WhatsApp group, the team adds you and the group members see your WhatsApp number. In the password game, the other participants see your points on the leaderboard, with a random nickname, or with your first name if you choose to; your match sees two clues about your password (number of letters and word type) and the password itself once they guess it or use their 3 tries; your guesses are shown to the match concerned after they rate the conversation. The research team sees everything, for analysis only.',
       },
       {
         heading: 'Safety checks',

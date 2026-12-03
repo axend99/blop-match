@@ -60,6 +60,7 @@ export type AdminExperience = {
   best_for: string;
   personality: string;
   party_interest: string;
+  whatsapp_group: string | null;
   game_fun_1_7: number | null;
   comment: string | null;
   created_at: string;
@@ -140,7 +141,7 @@ export async function loadAdminData(mode: DataMode, versionArg?: StudyVersion) {
     ),
     all<AdminExperience>(
       'experience_reviews',
-      'participant_id, likes_concept, best_for, personality, party_interest, game_fun_1_7, comment, created_at',
+      'participant_id, likes_concept, best_for, personality, party_interest, whatsapp_group, game_fun_1_7, comment, created_at',
       'participant_id',
     ),
   ]);

@@ -1314,6 +1314,36 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         );
       })()}
 
+      {(() => {
+        // People who want to join the participants' WhatsApp group (asked in the experience review).
+        const wanted = experiences
+          .filter((e) => e.whatsapp_group === 'yes' || e.whatsapp_group === 'maybe')
+          .map((e) => ({ e, p: personById.get(e.participant_id) }))
+          .filter((x) => x.p && !x.p.deleted_at);
+        return (
+          <Section
+            n="8f"
+            title="Grupo de WhatsApp dos participantes"
+            description="Quem respondeu Sim ou Talvez na avaliação da experiência. Por agora a equipa adiciona estas pessoas ao grupo à mão."
+          >
+            {wanted.length === 0 ? (
+              <p className="text-sm text-midnight/60">Ainda ninguém pediu para entrar.</p>
+            ) : (
+              <Table head={['Nome', 'WhatsApp', 'Resposta', 'Quando']}>
+                {wanted.map(({ e, p }) => (
+                  <tr key={e.participant_id}>
+                    <td className="px-2 py-1.5">{p!.name}</td>
+                    <td className="px-2 py-1.5 tabular-nums">{p!.whatsapp ?? '—'}</td>
+                    <td className="px-2 py-1.5">{e.whatsapp_group === 'yes' ? 'Sim' : 'Talvez'}</td>
+                    <td className="px-2 py-1.5">{new Date(e.created_at).toLocaleDateString('pt-PT')}</td>
+                  </tr>
+                ))}
+              </Table>
+            )}
+          </Section>
+        );
+      })()}
+
       <Section n={9} title="Tabelas brutas (CSV)" description="Os dados completos para abrir no Excel ou noutra ferramenta (respeitam o filtro Reais/Seed/Tudo).">
         <div className="flex flex-wrap gap-2">
           {[
