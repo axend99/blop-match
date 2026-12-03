@@ -40,3 +40,27 @@ QR code: `qr-match-meetblop.png` (leva a https://match.meetblop.com). Cards para
 > Free, 5 minutes 👉 match.meetblop.com
 >
 > (BLOP Match is part of a research project on how friendships begin. Your data is protected and we never show your email.)
+
+## Grupos de Erasmus (mensagem de apresentação + texto)
+
+Mandar primeiro a apresentação e logo a seguir o texto (curto ou médio). Trocar [nome] e [universidade].
+
+**EN — apresentação**
+> Hi everyone! 👋 I'm [nome], a master's student at [universidade]. For my master's project I'm running a small experiment on how friendships start between people who share interests — and I'd love your help.
+> It's free, takes 5 minutes, and it's a nice way to meet people here. Your data is only used for the study and is never shared. Thanks a lot! 🙏
+
+**EN — texto (versão Erasmus)**
+> New in town or just want to meet new people? 👋
+> On BLOP Match you tell us what you love and we introduce you to people who love it too — from gigs to hikes, series to padel. Perfect for your Erasmus!
+> And to break the ice there's a game: everyone gets a secret word to slip into the conversation 🤫
+> Free, 5 minutes: match.meetblop.com
+
+**PT — apresentação**
+> Olá a todos! 👋 Sou o [nome], estudante de mestrado na [universidade]. Para o meu projeto de mestrado estou a fazer uma pequena experiência sobre como nascem as amizades entre pessoas com interesses em comum — e a vossa ajuda era ótima.
+> É grátis, demora 5 minutos e é uma boa forma de conhecer gente por cá. Os vossos dados só são usados para o estudo e nunca são partilhados. Muito obrigado! 🙏
+
+**PT — texto (versão Erasmus)**
+> Novo na cidade ou com vontade de conhecer gente nova? 👋
+> No BLOP Match dizes do que gostas e apresentamos-te pessoas com os mesmos interesses — de concertos a trilhos, de séries a padel. Ideal para o teu Erasmus!
+> E para quebrar o gelo há um jogo: cada um tem uma palavra secreta para meter na conversa 🤫
+> Grátis, 5 minutos: match.meetblop.com
