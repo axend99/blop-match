@@ -156,7 +156,7 @@ export default async function ParticipantsPage({ searchParams }: { searchParams:
                             >
                               {match.type === 'compatible' ? 'compatível' : 'controlo'}
                             </span>
-                            <span className="text-midnight/60">{when(match.created_at)}</span>
+                            <span className="text-midnight/60">score {match.match_score} · {when(match.created_at)}</span>
                           </p>
                           {(!mine || !theirs) &&
                             !p.is_seed &&

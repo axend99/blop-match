@@ -115,7 +115,7 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
                 {m.type === 'compatible' ? 'Compatível' : 'Controlo'}
               </span>
               <span className="rounded-full bg-paper px-2 py-0.5">
-                {m.shared_count} {m.shared_count === 1 ? 'interesse' : 'interesses'} em comum · {m.points} pontos
+                score {m.match_score} · {m.shared_count} {m.shared_count === 1 ? 'interesse' : 'interesses'} em comum
               </span>
             </p>
             <dl className="divide-y divide-midnight/5">
