@@ -1,59 +1,52 @@
 # E-mail para a comunidade académica
 
-Para enviar do teu e-mail institucional (listas de alunos, colegas, docentes, associações). Trocar [nome], [curso/mestrado], [universidade] e [orientador(a)] — ou apagar a linha do orientador.
+Baseado no e-mail que já enviámos (MIETE), com o link novo e o jogo da password. Enviar com os destinatários em CCO.
 
 ## PT
 
-**Assunto:** Convite para participar num estudo sobre como nascem as amizades (5 minutos)
+**Assunto:** Ajudem-nos a testar o BLOP Match 👋
 
 > Olá a todos,
 >
-> O meu nome é [nome] e sou estudante do [curso/mestrado] na [universidade]. No âmbito do meu projeto de mestrado, sob orientação de [orientador(a)], estou a realizar um estudo sobre como as amizades começam entre pessoas com interesses em comum — e gostava muito de contar com a vossa participação.
+> Somos estudantes do Mestrado em Inovação e Empreendedorismo Tecnológico (MIETE) e estamos a desenvolver o BLOP, o nosso projeto de mestrado. O objetivo é ajudar as pessoas a conhecer quem gosta das mesmas coisas que elas e a levar essas ligações para o mundo real.
 >
-> **Como funciona**
-> - Inscrevem-se em match.meetblop.com (cerca de 5 minutos): primeiro nome, idade, cidade, interesses e aquilo de que gostam de falar.
-> - Recebem um aviso por e-mail quando forem apresentados a outro participante com interesses parecidos; na plataforma veem o primeiro nome, o que têm em comum e uma sugestão para começar a conversa.
-> - Conversam (se quiserem!) e, depois de cada apresentação, respondem a uma avaliação curta, de cerca de 2 minutos.
-> - Para tornar a conversa mais leve, há um pequeno jogo: cada pessoa escolhe uma palavra secreta e tenta dizê-la sem que o outro perceba.
+> Para validar a ideia, estamos a fazer um estudo com o primeiro protótipo, o BLOP Match, e a vossa participação é essencial para os resultados do projeto.
 >
-> **Sobre os dados**
-> A participação é gratuita e voluntária, e é preciso ter pelo menos 18 anos. Os dados são usados apenas para fins de investigação: os outros participantes só veem o primeiro nome, a idade, a cidade, os interesses e o contacto de WhatsApp (e o Instagram, se o indicarem), nunca o e-mail. Podem sair do estudo ou apagar os vossos dados a qualquer momento, diretamente na plataforma. No fim do estudo, os dados são anonimizados ou apagados.
+> Como funciona:
+> 1. Crias o teu perfil em 2 minutos (do que gostas: música, desporto, comida, séries, hobbies...).
+> 2. O Blop apresenta-te pessoas com interesses parecidos com os teus.
+> 3. Conversam e, uns dias depois, respondes a um pequeno questionário sobre como correu.
 >
-> Para participar: **match.meetblop.com**
+> Para quebrar o gelo há um jogo: cada um escolhe uma palavra secreta para dizer na conversa e tenta descobrir a do outro. Quem ficar no top 3 do ranking ganha entrada grátis numa festa BLOP 🎉
 >
-> Agradeço também se puderem partilhar este convite com quem possa ter interesse — sobretudo quem chegou há pouco tempo à cidade.
+> É gratuito, é para maiores de 18 anos e os dados são usados apenas para fins académicos. Os detalhes estão na página "Sobre o estudo" no site.
 >
-> Para qualquer dúvida, estou disponível neste e-mail ou em founders@meetblop.com.
+> 👉 https://match.meetblop.com
 >
-> Muito obrigado pela vossa ajuda!
+> Cada inscrição ajuda-nos mesmo no projeto. Se puderem, partilhem com colegas e amigos: quanto mais pessoas participarem, melhores são os matches.
 >
-> [nome]
-> [curso/mestrado] — [universidade]
+> Obrigado pela ajuda!
+>
+> Projeto BLOP · MIETE
+> meetblop.com · Instagram @meetblop
 
 ## EN
 
-**Subject:** Invitation to take part in a study on how friendships begin (5 minutes)
+**Subject:** Help us test BLOP Match 👋
 
 > Hi everyone,
 >
-> My name is [nome] and I'm a [curso/mestrado] student at [universidade]. For my master's project, supervised by [orientador(a)], I'm running a study on how friendships begin between people who share interests — and I'd be very grateful for your participation.
+> We're students of the Master's in Technology Innovation and Entrepreneurship (MIETE), and BLOP is our master's project. It helps people meet others who like the same things and take those connections into the real world.
 >
-> **How it works**
-> - Sign up at match.meetblop.com (about 5 minutes): first name, age, city, interests and what you like to talk about.
-> - You'll get an e-mail when you're introduced to another participant with similar interests; on the platform you'll see their first name, what you have in common and a suggestion to start the conversation.
-> - Chat with them (if you want to!) and, after each introduction, answer a short review of about 2 minutes.
-> - To make the conversation lighter, there's a small game: everyone picks a secret word and tries to say it without the other person noticing.
+> We're running a study with our first prototype, BLOP Match, and your participation really matters for the project's results. Create your profile in 2 minutes, Blop introduces you to people with similar interests, you chat, and a few days later you answer a short questionnaire about how it went.
 >
-> **About your data**
-> Taking part is free and voluntary, and you must be at least 18. Data is used for research purposes only: other participants only see your first name, age, city, interests and WhatsApp contact (and Instagram, if you add it), never your e-mail. You can leave the study or delete your data at any time, directly on the platform. At the end of the study, the data is anonymised or deleted.
+> To break the ice there's a game: everyone picks a secret word to slip into the conversation and tries to find out the other person's. The top 3 on the leaderboard get free entry to a BLOP party 🎉
 >
-> To take part: **match.meetblop.com**
+> It's free, 18+ only, and the data is used for academic purposes only.
 >
-> I'd also be grateful if you could share this invitation with anyone who might be interested — especially people who have recently moved to the city.
+> 👉 https://match.meetblop.com
 >
-> If you have any questions, you can reach me at this e-mail or at founders@meetblop.com.
+> Thank you, and please share it with friends: the more people join, the better the matches!
 >
-> Thank you very much for your help!
->
-> [nome]
-> [curso/mestrado] — [universidade]
+> BLOP project · MIETE
+> meetblop.com · Instagram @meetblop
