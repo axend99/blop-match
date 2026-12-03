@@ -434,7 +434,7 @@ const en = {
       },
       {
         heading: 'Who sees it',
-        body: 'Your matches see your first name, age, city, interests, what you want to talk about, WhatsApp and Instagram (if you added it). They never see your email. If you ask to join the participants' WhatsApp group, the team adds you and the group members see your WhatsApp number. In the password game, the other participants see your points on the leaderboard, with a random nickname, or with your first name if you choose to; your match sees two clues about your password (number of letters and word type) and the password itself once they guess it or use their 3 tries; your guesses are shown to the match concerned after they rate the conversation. The research team sees everything, for analysis only.',
+        body: 'Your matches see your first name, age, city, interests, what you want to talk about, WhatsApp and Instagram (if you added it). They never see your email. If you ask to join the participants\' WhatsApp group, the team adds you and the group members see your WhatsApp number. In the password game, the other participants see your points on the leaderboard, with a random nickname, or with your first name if you choose to; your match sees two clues about your password (number of letters and word type) and the password itself once they guess it or use their 3 tries; your guesses are shown to the match concerned after they rate the conversation. The research team sees everything, for analysis only.',
       },
       {
         heading: 'Safety checks',
