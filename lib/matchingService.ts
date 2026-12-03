@@ -3,7 +3,7 @@ import { createElement } from 'react';
 import NewMatchEmail from '@/emails/NewMatchEmail';
 import { sendEmail } from '@/lib/email';
 import { getDict, isLang } from '@/lib/i18n';
-import { itemShares, planMatches, type Candidate } from '@/lib/matching';
+import { candidateFrom, itemShares, planMatches, type Candidate } from '@/lib/matching';
 import { isE2eEmail } from '@/lib/e2eUsers';
 import { matchingConfig, siteUrl, V1_ENDS_AT } from '@/lib/site';
 import { createServiceClient } from '@/lib/supabase/service';
@@ -44,28 +44,8 @@ async function loadState() {
 
   const participants = people.data as Participant[];
   const byId = new Map(participants.map((p) => [p.id, p]));
-  const pool = new Map<string, Candidate>(
-    participants.map((p) => [
-      p.id,
-      {
-        id: p.id,
-        interests: p.interests,
-        // Pending people (being verified, or reported) get no new matches. Only v2 is matched, and
-        // only once the person has chosen a password (the game is part of every v2 match).
-        active: p.active && !p.deleted_at && !p.pending_review && p.cohort === 'v2' && Boolean(p.password) && !p.is_ghost, // ghosts are never matched
-        createdAt: p.created_at,
-        age: p.age,
-        lang: p.match_lang ?? p.lang, // the language they want to chat in, not the site's
-        talkAboutCode: p.talk_about_code,
-        invitedBy: p.invited_by,
-        // The e2e test accounts are only matched with each other, never with real people.
-        group: isE2eEmail(p.email) ? 'test' : 'real',
-        compatibleCount: 0,
-        controlCount: 0,
-        matchedIds: new Set<string>(),
-      },
-    ]),
-  );
+  // The e2e test accounts are only matched with each other, never with real people.
+  const pool = new Map<string, Candidate>(participants.map((p) => [p.id, candidateFrom(p, isE2eEmail(p.email) ? 'test' : 'real')]));
   for (const m of matches.data as MatchRow[]) {
     for (const [self, other] of [[m.a_id, m.b_id], [m.b_id, m.a_id]]) {
       const c = pool.get(self);

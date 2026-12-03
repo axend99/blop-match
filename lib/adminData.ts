@@ -229,6 +229,7 @@ export async function loadAdminData(mode: DataMode, versionArg?: StudyVersion) {
 
   return {
     version,
+    shares, // share of people with each interest (rarity bonus of the match score)
     participants,
     matches,
     reviews,

@@ -160,15 +160,17 @@ describe('hypotheses', () => {
     expect(h.status).toBe('above');
   });
 
-  it('H2: Spearman between compatibility points and satisfaction, in its states', () => {
+  it('H2: Spearman between the match score and satisfaction, in its states', () => {
     const up = many(15, () => row()).map((r, i) => ({ ...r, shared_count: i, satisfaction_1_7: 1 + Math.floor(i / 3) }));
     expect(status(up, 'H2').status).toBe('above');
     const down = up.map((r, i) => ({ ...r, satisfaction_1_7: 7 - Math.floor(i / 3) }));
     expect(status(down, 'H2').status).toBe('below');
     expect(status(up.slice(0, 14), 'H2').status).toBe('indicative');
-    // points (with the age bonus) take precedence over shared_count
+    // the match score takes precedence over points, and points over shared_count
     const byPoints = up.map((r, i) => ({ ...r, shared_count: 14 - i, points: i }));
     expect(status(byPoints, 'H2').status).toBe('above');
+    const byScore = byPoints.map((r, i) => ({ ...r, points: 14 - i, match_score: i * 2.5 }));
+    expect(status(byScore, 'H2').status).toBe('above');
   });
 
   it('H3 takes the largest difference among categories with n ≥ 15 on both sides', () => {
@@ -263,17 +265,19 @@ describe('blocks', () => {
     expect(s[1]).toMatchObject({ value: 'porto', n: 1, contact: { value: 0, n: 1 } });
   });
 
-  it('dose-response bands by compatibility points (falling back to shared count)', () => {
+  it('dose-response bands by match score (falling back to points, then shared count)', () => {
     const d = doseResponse([
       row({ shared_count: 3, satisfaction_1_7: 2 }),
-      row({ shared_count: 8, points: 9, satisfaction_1_7: 6 }),
-      row({ shared_count: 10, satisfaction_1_7: 4 }),
-      row({ shared_count: 14, satisfaction_1_7: 7 }),
+      row({ shared_count: 8, points: 15, satisfaction_1_7: 6 }),
+      row({ shared_count: 2, match_score: 19.5, satisfaction_1_7: 4 }),
+      row({ shared_count: 2, match_score: 13.9, satisfaction_1_7: 3 }),
+      row({ shared_count: 14, match_score: 30, satisfaction_1_7: 7 }),
     ]);
-    expect(d.map((b) => b.bucket)).toEqual(['0–6', '7–8', '9–10', '11–12', '13+']);
+    expect(d.map((b) => b.bucket)).toEqual(['0–6', '7–13', '14–19', '20–25', '26+']);
     expect(d[0].satisfaction).toEqual({ value: 2, n: 1 });
-    expect(d[1].satisfaction).toEqual({ value: null, n: 0 });
+    expect(d[1].satisfaction).toEqual({ value: 3, n: 1 });
     expect(d[2].satisfaction).toEqual({ value: 5, n: 2 });
+    expect(d[3].satisfaction).toEqual({ value: null, n: 0 });
     expect(d[4].satisfaction).toEqual({ value: 7, n: 1 });
   });
 
