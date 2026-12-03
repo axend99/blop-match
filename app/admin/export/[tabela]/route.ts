@@ -42,7 +42,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   } else if (tabela === 'experiencia') {
     // The BLOP experience review (once per person, since 18/11/2026).
     csv = toCsv(
-      ['participant_id', 'name', 'cohort', 'likes_concept', 'best_for', 'personality', 'party_interest', 'game_fun_1_7', 'comment', 'created_at'],
+      ['participant_id', 'name', 'cohort', 'likes_concept', 'best_for', 'personality', 'party_interest', 'whatsapp_group', 'game_fun_1_7', 'comment', 'created_at'],
       experiences.map((e) => ({ ...e, name: personById.get(e.participant_id)?.name, cohort: personById.get(e.participant_id)?.cohort })),
     );
   } else if (tabela === 'palpites') {

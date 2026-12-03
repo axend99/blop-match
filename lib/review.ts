@@ -7,6 +7,7 @@ export const MET = ['yes', 'planned', 'no'] as const;
 export const IG_FOLLOW = ['me', 'them', 'both', 'none'] as const;
 export const BEST_FOR = ['friendship', 'dating', 'both'] as const;
 export const PARTY = ['yes', 'maybe', 'no'] as const;
+export const WHATSAPP_GROUP = ['yes', 'maybe', 'no'] as const;
 export const PERSONALITY = ['introvert', 'extrovert', 'both'] as const;
 export const MAX_COMMENT = 1000;
 // Asked when interest is 1–3 (optional, several allowed).
@@ -121,6 +122,7 @@ export type Experience = {
   best_for: (typeof BEST_FOR)[number];
   personality: (typeof PERSONALITY)[number];
   party_interest: (typeof PARTY)[number];
+  whatsapp_group: (typeof WHATSAPP_GROUP)[number];
   game_fun_1_7: number | null; // v2 only (the password game), optional
   comment: string | null;
 };
@@ -132,7 +134,7 @@ export function validateExperience(
   { askGame = false }: { askGame?: boolean } = {},
 ): { ok: true; data: Experience } | { ok: false; errors: ExperienceErrors } {
   const errors: ExperienceErrors = {};
-  const data: Experience = { likes_concept: false, best_for: 'friendship', personality: 'both', party_interest: 'no', game_fun_1_7: null, comment: null };
+  const data: Experience = { likes_concept: false, best_for: 'friendship', personality: 'both', party_interest: 'no', whatsapp_group: 'no', game_fun_1_7: null, comment: null };
   if (isBool(input.likes_concept)) data.likes_concept = input.likes_concept;
   else errors.likes_concept = 'required';
   if (oneOf(BEST_FOR, input.best_for)) data.best_for = input.best_for;
@@ -141,6 +143,8 @@ export function validateExperience(
   else errors.personality = 'required';
   if (oneOf(PARTY, input.party_interest)) data.party_interest = input.party_interest;
   else errors.party_interest = 'required';
+  if (oneOf(WHATSAPP_GROUP, input.whatsapp_group)) data.whatsapp_group = input.whatsapp_group;
+  else errors.whatsapp_group = 'required';
   if (askGame && isScale(input.game_fun_1_7)) data.game_fun_1_7 = input.game_fun_1_7;
   if (typeof input.comment === 'string' && input.comment.trim()) {
     const comment = input.comment.trim();

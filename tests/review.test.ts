@@ -260,11 +260,11 @@ describe('Instagram question', () => {
 });
 
 describe('validateExperience', () => {
-  const IDEA = { likes_concept: true, best_for: 'friendship', personality: 'both', party_interest: 'yes' };
+  const IDEA = { likes_concept: true, best_for: 'friendship', personality: 'both', party_interest: 'yes', whatsapp_group: 'maybe' };
 
   it('requires the four questions about the idea; game and comment are optional', () => {
     const empty = validateExperience({});
-    expect(empty.ok || empty.errors).toEqual({ likes_concept: 'required', best_for: 'required', personality: 'required', party_interest: 'required' });
+    expect(empty.ok || empty.errors).toEqual({ likes_concept: 'required', best_for: 'required', personality: 'required', party_interest: 'required', whatsapp_group: 'required' });
     const ok = validateExperience({ ...IDEA, game_fun_1_7: 6, comment: '  nice ' }, { askGame: true });
     expect(ok.ok && ok.data).toEqual({ ...IDEA, game_fun_1_7: 6, comment: 'nice' });
     expect(validateExperience({ ...IDEA, best_for: 'work' }).ok).toBe(false);

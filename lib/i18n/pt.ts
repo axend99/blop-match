@@ -267,6 +267,9 @@ const pt: Dict = {
     bestForOptions: { friendship: 'Amizade', dating: 'Encontros amorosos', both: 'As duas' },
     party: 'Se organizássemos uma festa só para pessoas do BLOP, para testar isto ao vivo, terias interesse? (Se sim ou talvez, podemos enviar-te um e-mail sobre isso.)',
     partyOptions: { yes: 'Sim', maybe: 'Talvez', no: 'Não' },
+    whatsappGroup: 'Queres entrar num grupo de WhatsApp só para participantes do BLOP Match, para conversar e combinar encontros?',
+    whatsappGroupOptions: { yes: 'Sim', maybe: 'Talvez', no: 'Não' },
+    whatsappGroupHint: 'Num grupo de WhatsApp, os membros veem os números uns dos outros.',
     personality: 'Consideras que tens uma personalidade mais introvertida ou extrovertida?',
     personalityOptions: { introvert: 'Introvertida', extrovert: 'Extrovertida', both: 'Um pouco das duas' },
     comment: 'Mais alguma coisa? (opcional)',
@@ -430,7 +433,7 @@ const pt: Dict = {
       },
       {
         heading: 'Quem vê',
-        body: 'Os teus matches veem o teu primeiro nome, idade, cidade, interesses, aquilo de que queres falar, WhatsApp e Instagram (se o indicaste). Nunca veem o teu e-mail. No jogo da password, os outros participantes veem os teus pontos no ranking, com uma alcunha aleatória ou com o teu primeiro nome, se o escolheres; o teu match vê duas pistas sobre a tua password (número de letras e tipo de palavra) e a própria password quando a adivinhar ou gastar as 3 tentativas; os teus palpites são mostrados ao match em causa depois de ele avaliar a conversa. A equipa de investigação vê tudo, apenas para análise.',
+        body: 'Os teus matches veem o teu primeiro nome, idade, cidade, interesses, aquilo de que queres falar, WhatsApp e Instagram (se o indicaste). Nunca veem o teu e-mail. Se pedires para entrar no grupo de WhatsApp dos participantes, a equipa adiciona-te e os membros do grupo veem o teu número de WhatsApp. No jogo da password, os outros participantes veem os teus pontos no ranking, com uma alcunha aleatória ou com o teu primeiro nome, se o escolheres; o teu match vê duas pistas sobre a tua password (número de letras e tipo de palavra) e a própria password quando a adivinhar ou gastar as 3 tentativas; os teus palpites são mostrados ao match em causa depois de ele avaliar a conversa. A equipa de investigação vê tudo, apenas para análise.',
       },
       {
         heading: 'Verificação de segurança',

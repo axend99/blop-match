@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState, useTransition } from 'react';
 import { saveExperience } from '@/app/me/experience/actions';
 import Scale from '@/components/Scale';
-import { BEST_FOR, MAX_COMMENT, PARTY, PERSONALITY, type ExperienceErrors, type ExperienceField } from '@/lib/review';
+import { BEST_FOR, MAX_COMMENT, PARTY, PERSONALITY, WHATSAPP_GROUP, type ExperienceErrors, type ExperienceField } from '@/lib/review';
 
 // Only plain strings cross to this client component.
 export type ExperienceFormTexts = {
@@ -17,6 +17,9 @@ export type ExperienceFormTexts = {
   personalityOptions: Record<(typeof PERSONALITY)[number], string>;
   party: string;
   partyOptions: Record<(typeof PARTY)[number], string>;
+  whatsappGroup: string;
+  whatsappGroupOptions: Record<(typeof WHATSAPP_GROUP)[number], string>;
+  whatsappGroupHint: string;
   gameFun: string | null; // v2 only
   notAtAll: string;
   veryMuch: string;
@@ -79,6 +82,14 @@ export default function ExperienceForm({ t, genericError }: { t: ExperienceFormT
       {question('best_for', t.bestFor, choice('best_for', BEST_FOR.map((v) => [v, t.bestForOptions[v]])))}
       {question('personality', t.personality, choice('personality', PERSONALITY.map((v) => [v, t.personalityOptions[v]])))}
       {question('party_interest', t.party, choice('party_interest', PARTY.map((v) => [v, t.partyOptions[v]])))}
+      {question(
+        'whatsapp_group',
+        t.whatsappGroup,
+        <div className="space-y-2">
+          {choice('whatsapp_group', WHATSAPP_GROUP.map((v) => [v, t.whatsappGroupOptions[v]]))}
+          <p className="text-sm text-midnight/70">{t.whatsappGroupHint}</p>
+        </div>,
+      )}
       {t.gameFun &&
         question(
           'game_fun_1_7',
