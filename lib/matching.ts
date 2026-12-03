@@ -196,6 +196,62 @@ function ageOk(a: Candidate, b: Candidate, maxGap: number | undefined): boolean 
   return maxGap == null || a.age == null || b.age == null || Math.abs(a.age - b.age) <= maxGap;
 }
 
+// Whether two people may ever be matched (either type), whatever their slots and past matches.
+export function canPair(a: Candidate, b: Candidate, maxAgeGap: number | undefined): boolean {
+  return a.active && b.active && a.id !== b.id && sameLang(a, b) && ageOk(a, b, maxAgeGap) && !knowEachOther(a, b) && (a.group ?? 'real') === (b.group ?? 'real');
+}
+
+// A participant row as a matching candidate (match counts left at zero).
+export function candidateFrom(p: {
+  id: string; interests: string[] | null; active: boolean; deleted_at: string | null; pending_review: boolean; cohort: string;
+  password: string | null; is_ghost: boolean; created_at: string; age: number | null; lang: string; match_lang: string | null;
+  talk_about_code: string | null; invited_by: string | null;
+}, group: string): Candidate {
+  return {
+    id: p.id,
+    interests: p.interests ?? [],
+    // Pending people (being verified, or reported) get no new matches. Only v2 is matched, and
+    // only once the person has chosen a password (the game is part of every v2 match).
+    active: p.active && !p.deleted_at && !p.pending_review && p.cohort === 'v2' && Boolean(p.password) && !p.is_ghost, // ghosts are never matched
+    createdAt: p.created_at,
+    age: p.age,
+    lang: p.match_lang ?? p.lang, // the language they want to chat in, not the site's
+    talkAboutCode: p.talk_about_code,
+    invitedBy: p.invited_by,
+    group,
+    compatibleCount: 0,
+    controlCount: 0,
+    matchedIds: new Set<string>(),
+  };
+}
+
+// How a compatible threshold would work on today's pool: for each threshold, the share of
+// eligible pairs (canPair) at or above it, and how many active people have nobody at or above it.
+export function rulerCheck(pool: Candidate[], shares: Map<string, number>, maxAgeGap: number | undefined, thresholds: number[]) {
+  const people = pool.filter((c) => c.active);
+  const pairScores: number[] = [];
+  const best = new Map(people.map((c) => [c.id, -Infinity]));
+  for (let i = 0; i < people.length; i++) {
+    for (let j = i + 1; j < people.length; j++) {
+      const [a, b] = [people[i], people[j]];
+      if (!canPair(a, b, maxAgeGap)) continue;
+      const score = matchScore(a, b, shares);
+      pairScores.push(score);
+      best.set(a.id, Math.max(best.get(a.id)!, score));
+      best.set(b.id, Math.max(best.get(b.id)!, score));
+    }
+  }
+  return {
+    people: people.length,
+    pairs: pairScores.length,
+    rows: thresholds.map((threshold) => ({
+      threshold,
+      pairShare: pairScores.length ? pairScores.filter((x) => x >= threshold).length / pairScores.length : null,
+      withoutCandidate: [...best.values()].filter((x) => x < threshold).length,
+    })),
+  };
+}
+
 // `shares`: share of people with each interest (rarity bonus); by default from the pool.
 export function planMatches(
   person: Candidate,
@@ -214,7 +270,7 @@ export function planMatches(
 
   for (const type of shuffle(slots, rng)) {
     const candidates = pool
-      .filter((c) => c.active && c.id !== person.id && !person.matchedIds.has(c.id) && hasSlot(c, type, config) && sameLang(person, c) && ageOk(person, c, config.maxAgeGap) && !knowEachOther(person, c) && (person.group ?? 'real') === (c.group ?? 'real'))
+      .filter((c) => !person.matchedIds.has(c.id) && hasSlot(c, type, config) && canPair(person, c, config.maxAgeGap))
       .map((c) => {
         const common = shared(person.interests, c.interests);
         return { c, shared: common, points: compatPoints(common.length, person.age, c.age), score: matchScore(person, c, shares) };

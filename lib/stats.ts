@@ -185,7 +185,8 @@ function status(enough: boolean, values: (number | null)[], meets: boolean): Sta
   return meets ? 'above' : 'below';
 }
 
-const pointsOf = (r: ReviewRow) => r.points ?? r.shared_count;
+// The match score (lib/matching matchScore) when known; older rows fall back to the v1 points.
+const scoreOf = (r: ReviewRow) => r.match_score ?? r.points ?? r.shared_count;
 
 export type CategoryStat = {
   category: Category;
@@ -233,10 +234,10 @@ export function hypotheses(rows: ReviewRow[]): Hypothesis[] {
   const talkedDiff = difference(talkedC, talkedK);
   const satDiff = difference(satC, satK);
 
-  // H2 uses compatibility points (shared interests + close age), the measure behind the groups.
+  // H2 uses the match score, the measure behind the groups.
   const pairs = rows.filter((r) => r.satisfaction_1_7 !== null);
   const rho = spearman(
-    pairs.map(pointsOf),
+    pairs.map(scoreOf),
     pairs.map((r) => r.satisfaction_1_7 as number),
   );
 
@@ -412,20 +413,20 @@ export function segment(rows: ReviewRow[], key: SegmentKey) {
 
 // --- Dose-response (block 7) ---
 
-// By compatibility points (the compatible threshold is 9): bands around it.
+// By match score (compatible from MIN_SCORE_COMPATIBLE = 14): bands around it, upper bound excluded.
 export const DOSE_BUCKETS = [
-  { bucket: '0–6', min: 0, max: 6 },
-  { bucket: '7–8', min: 7, max: 8 },
-  { bucket: '9–10', min: 9, max: 10 },
-  { bucket: '11–12', min: 11, max: 12 },
-  { bucket: '13+', min: 13, max: Infinity },
+  { bucket: '0–6', min: 0, max: 7 },
+  { bucket: '7–13', min: 7, max: 14 },
+  { bucket: '14–19', min: 14, max: 20 },
+  { bucket: '20–25', min: 20, max: 26 },
+  { bucket: '26+', min: 26, max: Infinity },
 ] as const;
 
 export function doseResponse(rows: ReviewRow[]) {
   return DOSE_BUCKETS.map(({ bucket, min, max }) => ({
     bucket,
     satisfaction: mean(
-      rows.filter((r) => pointsOf(r) >= min && pointsOf(r) <= max),
+      rows.filter((r) => scoreOf(r) >= min && scoreOf(r) < max),
       'satisfaction_1_7',
     ),
   }));

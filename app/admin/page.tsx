@@ -21,7 +21,8 @@ import { loadReviewTracking } from '@/lib/reviewProgressService';
 import { countOldLinkRequests, emailBacklog } from '@/lib/reviewService';
 import { FUNNEL_ORDER, VISITS_SINCE, splitAtSnapshot, stepRates } from '@/lib/visits';
 import { REVIEW_GRACE_MS } from '@/lib/review';
-import { AGE_CLOSE_YEARS } from '@/lib/matching';
+import { AGE_CLOSE_YEARS, candidateFrom, rulerCheck } from '@/lib/matching';
+import { isE2eEmail } from '@/lib/e2eUsers';
 import { matchingConfig, reviewDelayDays, reviewDueAt, V1_ENDS_AT } from '@/lib/site';
 import { leaderboard, nicknameLabel, PRIZE_PLACES, scores as gameScores } from '@/lib/game';
 import { CATEGORIES } from '@/lib/interests';
@@ -102,10 +103,10 @@ const TARGETS: Record<Hypothesis['id'], { title: string; target: string; questio
     how: 'Diferença compatível − controlo em duas coisas: a % que teve uma conversa (sobre todas as reviews do grupo; sem resposta conta como não) e a satisfação média de 1 a 7 (só de quem conversou).',
   },
   H2: {
-    title: 'Mais itens em comum, mais satisfação',
+    title: 'Mais score, mais satisfação',
     target: 'ρ ≥ 0,3',
-    question: 'Quanto mais interesses em comum, maior a satisfação?',
-    how: 'Correlação de Spearman entre os pontos de compatibilidade (interesses em comum + 1 se a idade for próxima) e a satisfação, em todas as reviews com satisfação (só quem conversou).',
+    question: 'Quanto maior o score de match, maior a satisfação?',
+    how: 'Correlação de Spearman entre o score de match atual (interesses em comum com peso por categoria, bónus de raridade e +6 pelo tema de conversa) e a satisfação, em todas as reviews com satisfação (só quem conversou).',
   },
   H3: {
     title: 'Categoria com mais efeito',
@@ -214,7 +215,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const notice = (await cookies()).get('admin_notice')?.value;
   const segmentGroup: Group | 'all' = grupo === 'compativel' ? 'compatible' : grupo === 'controlo' ? 'control' : 'all';
 
-  const { version, participants, matches, reviews, flags, clicks, guesses, experiences, rows, personById, seedCount, e2eCount, pendingCount, openReports, waitlist, tapped } = await loadAdminData(mode);
+  const { version, shares, participants, matches, reviews, flags, clicks, guesses, experiences, rows, personById, seedCount, e2eCount, pendingCount, openReports, waitlist, tapped } = await loadAdminData(mode);
   const seedShown = participants.filter((p) => p.is_seed).length;
   // Keeps both filters in links.
   const link = (params: { grupo?: string; dados?: DataMode }, hash = '') =>
@@ -231,6 +232,17 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   // Pending people (being verified or reported) do not count as active.
   const smp = sample({ participants: participants.map((p) => ({ ...p, active: p.active && !p.pending_review })), matches, categories: CATEGORIES });
   const { minSharedCompatible: minShared, minScoreCompatible: minScore, maxAgeGap } = matchingConfig();
+  // Match score in practice: mean per group, and how each threshold would work on today's pool.
+  const scoreMean = (t: 'compatible' | 'control') => {
+    const v = matches.filter((m) => m.type === t).map((m) => m.match_score);
+    return { value: v.length ? v.reduce((a, b) => a + b, 0) / v.length : null, n: v.length };
+  };
+  const ruler = rulerCheck(
+    participants.map((p) => candidateFrom(p, isE2eEmail(p.email) ? 'test' : 'real')),
+    shares,
+    maxAgeGap,
+    [10, 12, 14, 16, 18, 20],
+  );
   const byNewest = (a?: string | null, b?: string | null) => (b ?? '').localeCompare(a ?? '');
   const openFlags = flags.filter((f) => !f.resolved_at).sort((a, b) => byNewest(a.created_at, b.created_at));
   const doneFlags = flags
@@ -288,7 +300,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             (ex.: 60% − 45% = +15 p.p.).
           </li>
           <li>
-            <b>ρ de Spearman</b>: de −1 a 1. Positivo = mais itens em comum anda junto com mais satisfação; 0 = sem relação. A meta é
+            <b>ρ de Spearman</b>: de −1 a 1. Positivo = mais score de match anda junto com mais satisfação; 0 = sem relação. A meta é
             ≥ 0,3.
           </li>
           <li>
@@ -353,6 +365,11 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
               <MeanCell s={smp.sharedMean.compatible} />
               <MeanCell s={smp.sharedMean.control} />
             </tr>
+            <tr>
+              <td className="px-2 py-1.5">Score de match médio (atual)</td>
+              <MeanCell s={scoreMean('compatible')} />
+              <MeanCell s={scoreMean('control')} />
+            </tr>
             {smp.sharedByCategory.map((c) => (
               <tr key={c.category}>
                 <td className="px-2 py-1.5">Pelo menos 1 em {CATEGORY_LABEL[c.category]}</td>
@@ -375,6 +392,27 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           Base: participantes não anonimizados e os matches entre eles (matches com pessoas que pediram para apagar os dados não
           contam aqui). O controlo partilha poucos interesses por desenho; o perfil (idade, cidade…) não entra no matching.
         </p>
+
+        <h3 className="pt-2 text-sm font-semibold">Régua do score na prática (compatível a partir de {minScore})</h3>
+        <p className="text-sm text-midnight/60">
+          Com os {ruler.people} participantes que podem receber matches hoje (v2, com password, ativos) e os {ruler.pairs} pares que o matching
+          aceita (mesma língua, até {maxAgeGap} anos de diferença, sem convites entre si): que parte dos pares passaria cada régua e quantas
+          pessoas ficariam sem nenhum candidato compatível (ignorando quem já tiveram como match).
+        </p>
+        <div className="max-w-md">
+          <Table head={['Régua', 'Pares compatíveis', 'Pessoas sem candidato']}>
+            {ruler.rows.map((r) => (
+              <tr key={r.threshold} className={r.threshold === minScore ? 'font-semibold' : ''}>
+                <td className="px-2 py-1.5">
+                  {r.threshold}
+                  {r.threshold === minScore ? ' (atual)' : ''}
+                </td>
+                <td className="px-2 py-1.5 text-right tabular-nums">{r.pairShare === null ? '—' : `${Math.round(r.pairShare * 100)}%`}</td>
+                <td className="px-2 py-1.5 text-right tabular-nums">{r.withoutCandidate}</td>
+              </tr>
+            ))}
+          </Table>
+        </div>
       </Section>
 
       <Section
@@ -1036,13 +1074,13 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </div>
       </Section>
 
-      <Section n={7} title="Dose-resposta (H2): satisfação por pontos de compatibilidade" description="Satisfação média (só quem conversou) consoante os pontos de compatibilidade do par (1 por interesse em comum + 1 se a diferença de idade for de até 5 anos; compatível a partir de 9). Se a hipótese H2 estiver certa, sobe da esquerda para a direita.">
+      <Section n={7} title="Dose-resposta (H2): satisfação por score de match" description={`Satisfação média (só quem conversou) consoante o score de match atual do par (compatível a partir de ${minScore}). Se a hipótese H2 estiver certa, sobe da esquerda para a direita.`}>
         {(() => {
           const d = doseResponse(rows);
           return (
             <>
               <DoseChart data={d.map((b) => ({ bucket: b.bucket, value: b.satisfaction.value }))} />
-              <Table head={['Pontos de compatibilidade', 'Satisfação média']}>
+              <Table head={['Score de match', 'Satisfação média']}>
                 {d.map((b) => (
                   <tr key={b.bucket}>
                     <td className="px-2 py-1.5">{b.bucket}</td>

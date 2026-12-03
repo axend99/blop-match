@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ageClose, analysisGroup, analysisType, CATEGORY_WEIGHT, compatPoints, itemShares, matchScore, planMatches, rarityBonus, score, shared, sharedByCategory, TALK_TOPIC_BONUS, type Candidate, type MatchingConfig } from '@/lib/matching';
+import { ageClose, analysisGroup, canPair, rulerCheck, analysisType, CATEGORY_WEIGHT, compatPoints, itemShares, matchScore, planMatches, rarityBonus, score, shared, sharedByCategory, TALK_TOPIC_BONUS, type Candidate, type MatchingConfig } from '@/lib/matching';
 
 const CONFIG: MatchingConfig = { maxCompatible: 3, maxControl: 1, minSharedCompatible: 2 };
 
@@ -307,5 +307,24 @@ describe('groups', () => {
     const ids = planMatches(me, [me, real, test], cfg, seeded()).flatMap((p) => [p.aId, p.bId]);
     expect(ids).toContain(test.id);
     expect(ids).not.toContain(real.id);
+  });
+});
+
+describe('rulerCheck', () => {
+  it('scores only the pairs that may be matched and counts people left without a candidate', () => {
+    const a = person(ROCK, { lang: 'en', age: 25 });
+    const b = person(ROCK, { lang: 'en', age: 27 });
+    const c = person(ROCK, { lang: 'pt', age: 25 }); // other language: no pair
+    const d = person(['hob_reading'], { lang: 'en', age: 26 });
+    const off = person(ROCK, { lang: 'en', active: false });
+    expect(canPair(a, c, 5)).toBe(false);
+    expect(canPair(a, off, 5)).toBe(false);
+    const shares = itemShares([a, b, c, d]);
+    const best = matchScore(a, b, shares);
+    const r = rulerCheck([a, b, c, d, off], shares, 5, [1, best, best + 1]);
+    expect(r).toMatchObject({ people: 4, pairs: 3 }); // a-b, a-d, b-d
+    expect(r.rows[0]).toEqual({ threshold: 1, pairShare: 1 / 3, withoutCandidate: 2 }); // d and c
+    expect(r.rows[1].withoutCandidate).toBe(2);
+    expect(r.rows[2]).toEqual({ threshold: best + 1, pairShare: 0, withoutCandidate: 4 });
   });
 });
