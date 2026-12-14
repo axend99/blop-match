@@ -231,7 +231,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   });
   // Pending people (being verified or reported) do not count as active.
   const smp = sample({ participants: participants.map((p) => ({ ...p, active: p.active && !p.pending_review })), matches, categories: CATEGORIES });
-  const { minSharedCompatible: minShared, minScoreCompatible: minScore, maxAgeGap } = matchingConfig();
+  const { minSharedCompatible: minShared, minScoreCompatible: minScore, maxAgeGap, maxCompatible, maxControl } = matchingConfig();
   // Match score in practice: mean per group, and how each threshold would work on today's pool.
   const scoreMean = (t: 'compatible' | 'control') => {
     const v = matches.filter((m) => m.type === t).map((m) => m.match_score);
@@ -321,7 +321,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             [
               'Matches por pessoa',
               num(smp.perPersonMean, 1),
-              'cada match conta para as duas pessoas (máx. 4: 3 compatíveis + 1 controlo)',
+              `cada match conta para as duas pessoas (máx. ${maxCompatible + maxControl}: ${maxCompatible} compatíveis + ${maxControl} de controlo; até 14/12 eram 3 + 1)`,
             ],
             ['Reviews', `${o.reviews}`, `taxa de resposta ${pct(o.responseRate.value)} (n = ${o.responseRate.n}: matches já abertos × 2)`],
           ].map(([label, value, sub]) => (
