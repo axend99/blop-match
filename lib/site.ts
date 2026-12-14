@@ -15,8 +15,8 @@ function intEnv(name: string, fallback: number): number {
 
 export function matchingConfig() {
   return {
-    maxCompatible: intEnv('MAX_COMPATIBLE', 3),
-    maxControl: intEnv('MAX_CONTROL', 1),
+    maxCompatible: intEnv('MAX_COMPATIBLE', 4), // 3 until 14/12/2026
+    maxControl: intEnv('MAX_CONTROL', 2), // 1 until 14/12/2026
     minSharedCompatible: intEnv('MIN_SHARED_COMPATIBLE', 9), // compatibility points, see compatPoints
     // v2: compatible from this match score on (about the top 1 in 5 eligible pairs in v1 data).
     minScoreCompatible: intEnv('MIN_SCORE_COMPATIBLE', 14),
